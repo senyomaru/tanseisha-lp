@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>丹精舎LP ワイヤーフレーム</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', sans-serif;
+    background: #f0f0f0;
+    color: #222;
+  }
+
+  /* ワイヤーフレーム共通スタイル */
+  .wf-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: #999;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .placeholder-img {
+    background: #d8d8d8;
+    border: 1px solid #bbb;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #999;
+    font-size: 12px;
+  }
+
+  .placeholder-text {
+    background: #e4e4e4;
+    border-radius: 3px;
+    height: 14px;
+  }
+
+  .placeholder-text.short { width: 40%; }
+  .placeholder-text.medium { width: 65%; }
+  .placeholder-text.long { width: 90%; }
+  .placeholder-text.full { width: 100%; }
+
+  .btn-wf {
+    display: inline-block;
+    padding: 14px 32px;
+    border: 2px solid #555;
+    background: #555;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 700;
+    border-radius: 4px;
+    cursor: default;
+  }
+
+  .btn-wf.outline {
+    background: transparent;
+    color: #555;
+  }
+
+  /* ページ全体 */
+  .page {
+    max-width: 800px;
+    margin: 40px auto;
+    background: #fff;
+    box-shadow: 0 4px 40px rgba(0,0,0,0.12);
+  }
+
+  /* セクション共通 */
+  section {
+    padding: 60px 80px;
+    border-bottom: 1px dashed #ccc;
+    position: relative;
+  }
+
+  .section-tag {
+    position: absolute;
+    top: 16px;
+    right: 20px;
+    background: #555;
+    color: #fff;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 3px;
+    letter-spacing: 0.05em;
+  }
+
+  /* ─── ヘッダー ─── */
+  .header {
+    padding: 20px 80px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 2px solid #222;
+  }
+
+  .logo-wf {
+    font-size: 18px;
+    font-weight: 900;
+    letter-spacing: 0.05em;
+    color: #222;
+  }
+
+  .header-cta {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    font-size: 13px;
+    color: #555;
+  }
+
+  .header-tel {
+    font-size: 15px;
+    font-weight: 700;
+    color: #222;
+  }
+
+  /* ─── ① FV ─── */
+  .fv {
+    background: #e8e8e8;
+    padding: 80px;
+    min-height: 440px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 24px;
+  }
+
+  .fv-badge {
+    display: inline-block;
+    background: #555;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 2px;
+    width: fit-content;
+  }
+
+  .fv-headline {
+    font-size: 32px;
+    font-weight: 900;
+    line-height: 1.4;
+    color: #222;
+  }
+
+  .fv-sub {
+    font-size: 15px;
+    color: #555;
+    line-height: 1.8;
+    max-width: 500px;
+  }
+
+  .fv-ctas {
+    display: flex;
+    gap: 16px;
+    margin-top: 8px;
+    flex-wrap: wrap;
+  }
+
+  .fv-note {
+    font-size: 11px;
+    color: #888;
+    margin-top: 8px;
+  }
+
+  /* ─── ② 課題提起 ─── */
+  .problem-heading {
+    font-size: 22px;
+    font-weight: 900;
+    text-align: center;
+    margin-bottom: 8px;
+    line-height: 1.5;
+  }
+
+  .problem-sub {
+    text-align: center;
+    font-size: 13px;
+    color: #666;
+    margin-bottom: 40px;
+  }
+
+  .problem-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+
+  .problem-card {
+    background: #f5f5f5;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    padding: 24px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .problem-icon {
+    width: 40px;
+    height: 40px;
+    background: #d0d0d0;
+    border-radius: 50%;
+  }
+
+  .problem-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: #333;
+  }
+
+  .stack { display: flex; flex-direction: column; gap: 6px; }
+
+  /* ─── ③ 5つの理由 ─── */
+  .reasons-intro {
+    text-align: center;
+    margin-bottom: 48px;
+  }
+
+  .reasons-intro h2 {
+    font-size: 22px;
+    font-weight: 900;
+    margin-bottom: 8px;
+  }
+
+  .reasons-intro p {
+    font-size: 13px;
+    color: #666;
+  }
+
+  .reason-item {
+    display: grid;
+    grid-template-columns: 56px 1fr;
+    gap: 24px;
+    align-items: start;
+    padding: 28px 0;
+    border-bottom: 1px solid #eee;
+  }
+
+  .reason-item:last-child { border-bottom: none; }
+
+  .reason-num {
+    font-size: 36px;
+    font-weight: 900;
+    color: #d0d0d0;
+    line-height: 1;
+    text-align: center;
+  }
+
+  .reason-content { display: flex; flex-direction: column; gap: 10px; }
+
+  .reason-title {
+    font-size: 16px;
+    font-weight: 900;
+    color: #222;
+  }
+
+  /* ─── ④ 信頼担保 ─── */
+  .trust-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-top: 32px;
+  }
+
+  .trust-item {
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    padding: 24px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    background: #fafafa;
+  }
+
+  .trust-num {
+    font-size: 28px;
+    font-weight: 900;
+    color: #555;
+  }
+
+  .trust-label {
+    font-size: 12px;
+    color: #888;
+  }
+
+  /* ─── ⑤ フォーム CTA ─── */
+  .cta-section {
+    background: #333;
+    color: #fff;
+    text-align: center;
+    gap: 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .cta-section h2 {
+    font-size: 22px;
+    font-weight: 900;
+    line-height: 1.5;
+  }
+
+  .cta-section p {
+    font-size: 13px;
+    color: #aaa;
+    max-width: 400px;
+  }
+
+  .form-wf {
+    width: 100%;
+    max-width: 480px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 8px;
+  }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .form-field {
+    background: #444;
+    border: 1px solid #666;
+    border-radius: 4px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    padding: 0 14px;
+    font-size: 12px;
+    color: #888;
+  }
+
+  .form-field.textarea {
+    height: 100px;
+    align-items: flex-start;
+    padding: 12px 14px;
+  }
+
+  .btn-submit {
+    background: #fff;
+    color: #333;
+    border: none;
+    border-radius: 4px;
+    height: 52px;
+    font-size: 15px;
+    font-weight: 900;
+    cursor: default;
+    width: 100%;
+  }
+
+  .form-note {
+    font-size: 11px;
+    color: #777;
+  }
+
+  /* ─── ⑥ フッター ─── */
+  footer {
+    padding: 32px 80px;
+    background: #222;
+    color: #888;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+  }
+
+  .footer-logo {
+    font-size: 15px;
+    font-weight: 900;
+    color: #fff;
+  }
+
+  .footer-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    text-align: right;
+  }
+
+  /* ─── 注釈バー ─── */
+  .annotation {
+    background: #fffbe6;
+    border-left: 4px solid #f0c040;
+    padding: 10px 16px;
+    font-size: 11px;
+    color: #775500;
+    margin: 0 80px 0;
+  }
+
+  /* ─── タイトルバー ─── */
+  .wf-title-bar {
+    background: #222;
+    color: #fff;
+    padding: 16px 80px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .wf-title-bar h1 {
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+  }
+
+  .wf-title-bar span {
+    font-size: 11px;
+    color: #888;
+  }
+</style>
+</head>
+<body>
+
+<div class="page">
+
+  <!-- タイトルバー -->
+  <div class="wf-title-bar">
+    <h1>丹精舎 LP — B案ワイヤーフレーム（広告LP型）</h1>
+    <span>ver.1.0 / 2025</span>
+  </div>
+
+  <!-- ヘッダー -->
+  <header class="header">
+    <div class="logo-wf">看板の代理店｜株式会社 丹精舎</div>
+    <div class="header-cta">
+      <span class="header-tel">📞 090-6110-4643</span>
+      <div class="btn-wf" style="padding:10px 20px; font-size:12px;">無料相談する</div>
+    </div>
+  </header>
+
+  <!-- ① FV -->
+  <section class="fv">
+    <div class="section-tag">① HERO</div>
+    <div class="fv-badge">看板・サイネージ専門の代理店</div>
+    <div class="fv-headline">
+      看板を出すなら、<br>看板会社より先に<br>「代理店」に相談を。
+    </div>
+    <div class="fv-sub">
+      選択肢が増える。コストが下がる。手間が省ける。<br>
+      大手広告代理店出身のプロが、あなたの目的に合った<br>
+      最適な看板・サイネージを提案します。
+    </div>
+    <div class="fv-ctas">
+      <div class="btn-wf">無料で相談する →</div>
+      <div class="btn-wf outline">資料をダウンロード</div>
+    </div>
+    <div class="fv-note">※ 相談・見積もり無料 / 押し売りなし / 全国対応</div>
+  </section>
+
+  <div class="annotation">💡 注釈：FVのビジュアル背景は街の看板や屋外広告のイメージ写真を使用予定。Ideogram等で生成。</div>
+
+  <!-- ② 課題提起 -->
+  <section>
+    <div class="section-tag">② PROBLEM</div>
+    <div class="problem-heading">
+      看板会社に直接頼んで、<br>損していませんか？
+    </div>
+    <div class="problem-sub">知らないと損する、よくある3つのパターン</div>
+    <div class="problem-cards">
+      <div class="problem-card">
+        <div class="problem-icon"></div>
+        <div class="problem-title">選択肢が少ない</div>
+        <div class="stack">
+          <div class="placeholder-text full"></div>
+          <div class="placeholder-text long"></div>
+          <div class="placeholder-text medium"></div>
+        </div>
+      </div>
+      <div class="problem-card">
+        <div class="problem-icon"></div>
+        <div class="problem-title">割高になりやすい</div>
+        <div class="stack">
+          <div class="placeholder-text full"></div>
+          <div class="placeholder-text long"></div>
+          <div class="placeholder-text medium"></div>
+        </div>
+      </div>
+      <div class="problem-card">
+        <div class="problem-icon"></div>
+        <div class="problem-title">手間と時間がかかる</div>
+        <div class="stack">
+          <div class="placeholder-text full"></div>
+          <div class="placeholder-text long"></div>
+          <div class="placeholder-text medium"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ③ 5つの理由 -->
+  <section>
+    <div class="section-tag">③ REASONS</div>
+    <div class="reasons-intro">
+      <h2>看板の代理店にお願いすべき<br>5つの理由</h2>
+      <p>看板会社に直接依頼するよりも、あらゆる面で有利になります</p>
+    </div>
+
+    <div class="reason-item">
+      <div class="reason-num">01</div>
+      <div class="reason-content">
+        <div class="reason-title">提案する看板に"モレ"がない</div>
+        <div class="stack">
+          <div class="placeholder-text full"></div>
+          <div class="placeholder-text long"></div>
+          <div class="placeholder-text medium"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="reason-item">
+      <div class="reason-num">02</div>
+      <div class="reason-content">
+        <div class="reason-title">代理店経由の方が安い</div>
+        <div class="stack">
+          <div class="placeholder-text full"></div>
+          <div class="placeholder-text long"></div>
+          <div class="placeholder-text medium"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="reason-item">
+      <div class="reason-num">03</div>
+      <div class="reason-content">
+        <div class="reason-title">長期取引による交渉力がある</div>
+        <div class="stack">
+          <div class="placeholder-text full"></div>
+          <div class="placeholder-text long"></div>
+          <div class="placeholder-text medium"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="reason-item">
+      <div class="reason-num">04</div>
+      <div class="reason-content">
+        <div class="reason-title">時間と手間を丸ごと省ける</div>
+        <div class="stack">
+          <div class="placeholder-text full"></div>
+          <div class="placeholder-text long"></div>
+          <div class="placeholder-text medium"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="reason-item">
+      <div class="reason-num">05</div>
+      <div class="reason-content">
+        <div class="reason-title">総合的なプロモーション提案ができる</div>
+        <div class="stack">
+          <div class="placeholder-text full"></div>
+          <div class="placeholder-text long"></div>
+          <div class="placeholder-text medium"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ④ 信頼担保 -->
+  <section>
+    <div class="section-tag">④ TRUST</div>
+    <div class="reasons-intro">
+      <h2>選ばれる理由</h2>
+      <p>大手総合広告代理店出身のプロが対応します</p>
+    </div>
+    <div class="trust-grid">
+      <div class="trust-item">
+        <div class="trust-num">〇〇+</div>
+        <div class="trust-label">取引実績（件数）</div>
+        <div class="stack">
+          <div class="placeholder-text medium"></div>
+          <div class="placeholder-text short"></div>
+        </div>
+      </div>
+      <div class="trust-item">
+        <div class="trust-num">全国</div>
+        <div class="trust-label">対応エリア</div>
+        <div class="stack">
+          <div class="placeholder-text medium"></div>
+          <div class="placeholder-text short"></div>
+        </div>
+      </div>
+      <div class="trust-item">
+        <div class="trust-num">大手</div>
+        <div class="trust-label">代理店出身</div>
+        <div class="stack">
+          <div class="placeholder-text medium"></div>
+          <div class="placeholder-text short"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="annotation">💡 注釈：実績件数・対応エリア・具体的な強みのコピーはクライアントへ確認が必要。</div>
+
+  <!-- ⑤ CTA フォーム -->
+  <section class="cta-section">
+    <div class="section-tag" style="background:#fff; color:#333;">⑤ CTA / FORM</div>
+    <h2>まずは無料でご相談ください。<br>押し売りは一切しません。</h2>
+    <p>看板・サイネージのことなら何でもご相談ください。目的やエリアをお聞きして、最適な媒体をご提案します。</p>
+    <div class="form-wf">
+      <div class="form-row">
+        <div class="form-field">会社名</div>
+        <div class="form-field">お名前</div>
+      </div>
+      <div class="form-field">メールアドレス</div>
+      <div class="form-field">電話番号</div>
+      <div class="form-field textarea">ご相談内容・掲出希望エリアなど</div>
+      <button class="btn-submit">無料相談を申し込む →</button>
+      <div class="form-note">個人情報は適切に管理し、第三者への提供はしません。</div>
+    </div>
+  </section>
+
+  <!-- ⑥ フッター -->
+  <footer>
+    <div>
+      <div class="footer-logo">株式会社 丹精舎</div>
+      <div style="margin-top:6px; font-size:11px;">看板の代理店</div>
+    </div>
+    <div class="footer-info">
+      <span>担当：田中</span>
+      <span><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="432a2d252c0337222d30262a302b226d212f3626">[email&#160;protected]</a></span>
+      <span>090-6110-4643</span>
+      <span sty
